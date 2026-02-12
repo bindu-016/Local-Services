@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services Directory</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #28a745;
+            color: white;
+            padding: 1.5em 0;
+            text-align: center;
+        }
+
+        nav {
+            margin: 1em 0;
+        }
+
+        nav a {
+            margin: 0 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 2em;
+            margin: 1em auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1em;
+            background-color: #28a745;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        form {
+            margin-top: 2em;
+            text-align: left;
+        }
+
+        input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .serviceRow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1em 0;
+        }
+
+        .serviceName {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .servicePhone {
+            color: #007BFF;
+        }
+
+        .serviceDate {
+            color: #FF5733;
+        }
+
+        .serviceDescription {
+            margin-left: 1em;
+            color: #555;
+        }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Services Directory</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="announcements.html">Announcements</a>
+            <a href="product.html">Product</a>
+            <a href="emergency.html">Emergency Numbers</a>
+        </nav>
+    </header>
+
+    <section id="services">
+        <h2>Available Services</h2>
+
+        <!-- Filtering section -->
+        <h3>Filter Services by Date</h3>
+        <input type="date" id="serviceFilterDate">
+        <button id="filterServicesBtn">Filter</button>
+
+        <div id="serviceList">
+            <div class="serviceRow">
+                <div>
+                    <span class="serviceName">Health Center:</span>
+                    <span class="servicePhone"> Local Health Clinic - Phone: 123-456-7890</span>
+                    <span class="serviceDate"> (Date: 2024-01-01)</span>
+                </div>
+            </div>
+            <div class="serviceRow">
+                <div>
+                    <span class="serviceName">School:</span>
+                    <span class="servicePhone"> Village Primary School - Phone: 234-567-8901</span>
+                    <span class="serviceDate"> (Date: 2024-01-05)</span>
+                </div>
+            </div>
+            <div class="serviceRow">
+                <div>
+                    <span class="serviceName">Agricultural Support:</span>
+                    <span class="servicePhone"> Local Agri Office - Phone: 345-678-9012</span>
+                    <span class="serviceDate"> (Date: 2024-01-10)</span>
+                </div>
+            </div>
+            <div class="serviceRow">
+                <div>
+                    <span class="serviceName">Local Grocery:</span>
+                    <span class="servicePhone"> Village Store - Phone: 456-789-0123</span>
+                    <span class="serviceDate"> (Date: 2024-01-15)</span>
+                </div>
+            </div>
+        </div>
+
+        <h3>Add New Service</h3>
+        <form id="serviceForm">
+            <input type="text" id="serviceName" placeholder="Service Name" required>
+            <input type="text" id="servicePhone" placeholder="Contact Phone" required>
+            <input type="date" id="serviceDate" required>
+            <input type="text" id="serviceDescription" placeholder="Description" required>
+            <button type="submit">Add Service</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Services Directory</p>
+    </footer>
+
+    <script>
+        // Handle form submission to add new services
+        document.getElementById('serviceForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const serviceName = document.getElementById('serviceName').value;
+            const servicePhone = document.getElementById('servicePhone').value;
+            const serviceDate = document.getElementById('serviceDate').value;
+            const serviceDescription = document.getElementById('serviceDescription').value;
+
+            const serviceList = document.getElementById('serviceList');
+            const serviceRow = document.createElement('div');
+            serviceRow.className = 'serviceRow';
+            serviceRow.innerHTML = `
+                <div>
+                    <span class="serviceName">${serviceName}:</span>
+                    <span class="servicePhone"> Phone: ${servicePhone}</span>
+                    <span class="serviceDate"> (Date: ${serviceDate})</span>
+                </div>
+                <div class="serviceDescription">Description: ${serviceDescription}</div>
+            `;
+            serviceList.appendChild(serviceRow);
+
+            // Clear the input fields
+            document.getElementById('serviceName').value = '';
+            document.getElementById('servicePhone').value = '';
+            document.getElementById('serviceDate').value = '';
+            document.getElementById('serviceDescription').value = '';
+        });
+
+        // Handle filtering of services by date
+        document.getElementById('filterServicesBtn').addEventListener('click', function () {
+            const filterDate = document.getElementById('serviceFilterDate').value;
+            const listItems = document.querySelectorAll('.serviceRow');
+
+            listItems.forEach(row => {
+                const serviceDate = row.querySelector('.serviceDate').textContent.trim().replace(' (Date: ', '').replace(')', '');
+                if (filterDate === "" || serviceDate === filterDate) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

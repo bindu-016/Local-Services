@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Numbers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #dc3545;
+            color: white;
+            padding: 1.5em 0;
+            text-align: center;
+        }
+
+        nav {
+            margin: 1em 0;
+        }
+
+        nav a {
+            margin: 0 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 2em;
+            margin: 1em auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1em;
+            background-color: #dc3545;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        form {
+            margin-top: 2em;
+            text-align: left;
+        }
+
+        input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .emergencyRow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1em 0;
+        }
+
+        .emergencyName {
+            color: #dc3545; /* Red color for emergency service */
+            font-weight: bold;
+        }
+
+        .emergencyPhone {
+            color: #007BFF; /* Blue color for contact phone */
+        }
+
+        .emergencyDate {
+            color: #FF5733; /* Red color for date */
+        }
+
+        .emergencyDescription {
+            margin-left: 1em;
+            color: #555;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Emergency Numbers</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="announcements.html">Announcements</a>
+            <a href="product.html">Product</a>
+        </nav>
+    </header>
+
+    <section id="emergencies">
+        <h2>Emergency Numbers</h2>
+
+        <!-- Filtering section -->
+        <h3>Filter Emergencies by Date</h3>
+        <input type="date" id="emergencyFilterDate">
+        <button id="filterEmergenciesBtn">Filter</button>
+
+        <div id="emergencyList">
+            <div class="emergencyRow">
+                <div>
+                    <span class="emergencyName">Fire Department:</span>
+                    <span class="emergencyPhone"> Phone: 911</span>
+                    <span class="emergencyDate"> (Date: 2024-01-01)</span>
+                </div>
+            </div>
+
+            <div class="emergencyRow">
+                <div>
+                    <span class="emergencyName">Police Department:</span>
+                    <span class="emergencyPhone"> Phone: 100</span>
+                    <span class="emergencyDate"> (Date: 2024-01-05)</span>
+                </div>
+            </div>
+
+            <div class="emergencyRow">
+                <div>
+                    <span class="emergencyName">Ambulance:</span>
+                    <span class="emergencyPhone"> Phone: 112</span>
+                    <span class="emergencyDate"> (Date: 2024-01-10)</span>
+                </div>
+            </div>
+
+            <div class="emergencyRow">
+                <div>
+                    <span class="emergencyName">Disaster Relief:</span>
+                    <span class="emergencyPhone"> Phone: 123-456-7890</span>
+                    <span class="emergencyDate"> (Date: 2024-01-15)</span>
+                </div>
+            </div>
+        </div>
+
+        <h3>Add New Emergency</h3>
+        <form id="emergencyForm">
+            <input type="text" id="emergencyName" placeholder="Emergency Service Name" required>
+            <input type="text" id="emergencyPhone" placeholder="Contact Phone" required>
+            <input type="date" id="emergencyDate" required>
+            <input type="text" id="emergencyDescription" placeholder="Description" required>
+            <button type="submit">Add Emergency</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Emergency Numbers Directory</p>
+    </footer>
+
+    <script>
+        // Handle form submission to add new emergency numbers
+        document.getElementById('emergencyForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const emergencyName = document.getElementById('emergencyName').value;
+            const emergencyPhone = document.getElementById('emergencyPhone').value;
+            const emergencyDate = document.getElementById('emergencyDate').value;
+            const emergencyDescription = document.getElementById('emergencyDescription').value;
+
+            const emergencyList = document.getElementById('emergencyList');
+            const emergencyRow = document.createElement('div');
+            emergencyRow.className = 'emergencyRow';
+            emergencyRow.innerHTML = `
+                <div>
+                    <span class="emergencyName">${emergencyName}:</span>
+                    <span class="emergencyPhone"> Phone: ${emergencyPhone}</span>
+                    <span class="emergencyDate"> (Date: ${emergencyDate})</span>
+                </div>
+                <div class="emergencyDescription">Description: ${emergencyDescription}</div>
+            `;
+            emergencyList.appendChild(emergencyRow);
+
+            // Clear the input fields
+            document.getElementById('emergencyName').value = '';
+            document.getElementById('emergencyPhone').value = '';
+            document.getElementById('emergencyDate').value = '';
+            document.getElementById('emergencyDescription').value = '';
+        });
+
+        // Handle filtering of emergency numbers by date
+        document.getElementById('filterEmergenciesBtn').addEventListener('click', function() {
+            const filterDate = document.getElementById('emergencyFilterDate').value;
+            const listItems = document.querySelectorAll('.emergencyRow');
+
+            listItems.forEach(row => {
+                // Extract the date from the row text content
+                const emergencyDate = row.querySelector('.emergencyDate') ? row.querySelector('.emergencyDate').textContent.trim() : '';
+
+                // Compare only the date portion
+                if (emergencyDate.includes(`(Date: ${filterDate})`)) {
+                    row.style.display = '';  // Show the row
+                } else {
+                    row.style.display = 'none';  // Hide the row
+                }
+            });
+        });
+    </script>
+</body>
+</html>

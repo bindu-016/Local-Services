@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultural Products Marketplace</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #28a745;
+            color: white;
+            padding: 1.5em 0;
+            text-align: center;
+        }
+
+        nav {
+            margin: 1em 0;
+        }
+
+        nav a {
+            margin: 0 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 2em;
+            margin: 1em auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1em;
+            background-color: #28a745;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        form {
+            margin-top: 2em;
+            text-align: left;
+        }
+
+        input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .productRow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1em 0;
+        }
+
+        .productName {
+            color: #28a745; /* Green color for product name */
+            font-weight: bold;
+        }
+
+        .productPrice {
+            color: #FF5733; /* Red color for price */
+            font-weight: bold;
+        }
+
+        .productDate {
+            color: #FF5733; /* Red color for date */
+        }
+
+        .productPhone {
+            color: #007BFF; /* Blue color for contact phone */
+        }
+
+        .productDescription {
+            margin-left: 1em;
+            color: #555;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Agricultural Products Marketplace</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="emergency.html">Emergency Numbers</a>
+        </nav>
+    </header>
+
+    <section id="products">
+        <h2>Products for Sale</h2>
+
+        <!-- Filtering section -->
+        <h3>Filter Products by Date</h3>
+        <input type="date" id="productFilterDate">
+        <button id="filterProductsBtn">Filter</button>
+
+        <div id="productList">
+            <div class="productRow">
+                <div>
+                    <span class="productName">Fresh Apples:</span>
+                    <span class="productPrice"> Price: 8377 2.50/kg</span>
+                    <span class="productPhone"> Contact: 123-456-7890</span>
+                    <span class="productDate"> (Listed on: 2024-01-01)</span>
+                </div>
+            </div>
+
+            <div class="productRow">
+                <div>
+                    <span class="productName">Organic Tomatoes:</span>
+                    <span class="productPrice"> Price: $3.00/kg</span>
+                    <span class="productPhone"> Contact: 234-567-8901</span>
+                    <span class="productDate"> (Listed on: 2024-01-05)</span>
+                </div>
+            </div>
+
+            <div class="productRow">
+                <div>
+                    <span class="productName">Fresh Carrots:</span>
+                    <span class="productPrice"> Price: $1.50/kg</span>
+                    <span class="productPhone"> Contact: 345-678-9012</span>
+                    <span class="productDate"> (Listed on: 2024-01-10)</span>
+                </div>
+            </div>
+
+            <div class="productRow">
+                <div>
+                    <span class="productName">Local Honey:</span>
+                    <span class="productPrice"> Price: $10.00/jar</span>
+                    <span class="productPhone"> Contact: 456-789-0123</span>
+                    <span class="productDate"> (Listed on: 2024-01-15)</span>
+                </div>
+            </div>
+        </div>
+
+        <h3>Add New Product</h3>
+        <form id="productForm">
+            <input type="text" id="productName" placeholder="Product Name" required>
+            <input type="text" id="productPrice" placeholder="Price per unit (e.g. $2.50/kg)" required>
+            <input type="text" id="productPhone" placeholder="Seller's Contact Phone" required>
+            <input type="date" id="productDate" required>
+            <input type="text" id="productDescription" placeholder="Description" required>
+            <button type="submit">Add Product</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Agricultural Products Marketplace</p>
+    </footer>
+
+    <script>
+        // Handle form submission to add new agricultural products
+        document.getElementById('productForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const productName = document.getElementById('productName').value;
+            const productPrice = document.getElementById('productPrice').value;
+            const productPhone = document.getElementById('productPhone').value;
+            const productDate = document.getElementById('productDate').value;
+            const productDescription = document.getElementById('productDescription').value;
+
+            const productList = document.getElementById('productList');
+            const productRow = document.createElement('div');
+            productRow.className = 'productRow';
+            productRow.innerHTML = `
+                <div>
+                    <span class="productName">${productName}:</span>
+                    <span class="productPrice"> Price: ${productPrice}</span>
+                    <span class="productPhone"> Contact: ${productPhone}</span>
+                    <span class="productDate"> (Listed on: ${productDate})</span>
+                </div>
+                <div class="productDescription">Description: ${productDescription}</div>
+            `;
+            productList.appendChild(productRow);
+
+            // Clear the input fields
+            document.getElementById('productName').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productPhone').value = '';
+            document.getElementById('productDate').value = '';
+            document.getElementById('productDescription').value = '';
+        });
+
+        // Handle filtering of products by date
+        document.getElementById('filterProductsBtn').addEventListener('click', function() {
+            const filterDate = document.getElementById('productFilterDate').value;
+            const listItems = document.querySelectorAll('.productRow');
+
+            listItems.forEach(row => {
+                // Extract the date from the row text content
+                const productDate = row.querySelector('.productDate') ? row.querySelector('.productDate').textContent.trim() : '';
+
+                // Compare only the date portion
+                if (productDate.includes(`(Listed on: ${filterDate})`)) {
+                    row.style.display = '';  // Show the row
+                } else {
+                    row.style.display = 'none';  // Hide the row
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
